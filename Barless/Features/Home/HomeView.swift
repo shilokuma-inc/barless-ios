@@ -16,6 +16,32 @@ struct HomeView: View {
     }
 
     var body: some View {
+        // 文字を大きくしても下端の著作権表示まで読めるよう、縦にスクロールできるようにする。
+        // ふだんの大きさでは画面の高さいっぱいに広げ、下端の文は画面の下に置いたままにする
+        GeometryReader { proxy in
+            ScrollView {
+                content
+                    .frame(maxWidth: 560)
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .background(Theme.surface)
+        // 写真の種類は絞らない。ほかの端末から受け取ったスクリーンショットは、写真アプリで「スクリーンショット」に分類されないことがある。
+        // 形式を変換させない（`.current`）のは、大きさと画素がそのままでないと機種を判定できないため
+        .photosPicker(isPresented: $isPickerPresented, selection: $pickedItem, matching: .images, preferredItemEncoding: .current)
+        .onChange(of: pickedItem) { _, item in
+            open(item)
+            // 選択を外しておく（戻ってきたときに、同じ写真をもう一度選べるように）
+            pickedItem = nil
+        }
+        .fullScreenCover(item: $session) { session in
+            EditFlowView(session: session)
+        }
+        .preferredColorScheme(.light)
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Barless")
                 .font(.largeTitle.bold())
@@ -33,21 +59,6 @@ struct HomeView: View {
                 .padding(.top, 12)
             copyright
         }
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.surface)
-        // 写真の種類は絞らない。ほかの端末から受け取ったスクリーンショットは、写真アプリで「スクリーンショット」に分類されないことがある。
-        // 形式を変換させない（`.current`）のは、大きさと画素がそのままでないと機種を判定できないため
-        .photosPicker(isPresented: $isPickerPresented, selection: $pickedItem, matching: .images, preferredItemEncoding: .current)
-        .onChange(of: pickedItem) { _, item in
-            open(item)
-            // 選択を外しておく（戻ってきたときに、同じ写真をもう一度選べるように）
-            pickedItem = nil
-        }
-        .fullScreenCover(item: $session) { session in
-            EditFlowView(session: session)
-        }
-        .preferredColorScheme(.light)
     }
 
     private var pickButton: some View {
