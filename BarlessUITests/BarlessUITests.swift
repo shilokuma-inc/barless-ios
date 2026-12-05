@@ -19,6 +19,11 @@ final class BarlessUITests: XCTestCase {
         app.launch()
 
         XCTAssertTrue(app.buttons["home.pick"].waitForExistence(timeout: 10))
+        // ホームの下端に著作権表示が出る
+        let copyright = app.staticTexts["home.copyright"]
+        XCTAssertTrue(copyright.exists)
+        XCTAssertEqual(copyright.label, "© 2026 Takumi Muraishi")
+        XCTAssertTrue(app.staticTexts["home.copyright.explanation"].exists)
     }
 
     /// 作り物のスクリーンショットで、「整える」に切り替え、比較を出し、そのまま書き出しへ進める
