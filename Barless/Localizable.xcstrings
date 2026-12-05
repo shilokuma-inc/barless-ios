@@ -760,6 +760,17 @@
         }
       }
     },
+    "This app's code, artwork and text are protected by copyright and may not be copied, modified or redistributed without permission.": {
+      "comment": "ホームの下端の著作権表示の下に出す説明",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリのプログラム・絵・文章は著作権で保護されていて、許可なく複製・改変・再配布はできません"
+          }
+        }
+      }
+    },
     "Tidy": {
       "comment": "エディタのモード: 定番の表示に描き直す",
       "localizations": {
