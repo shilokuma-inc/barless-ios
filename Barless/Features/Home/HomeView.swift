@@ -30,7 +30,8 @@ struct HomeView: View {
                 .font(.caption)
                 .foregroundStyle(Theme.inkSecondary)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
+                .padding(.top, 12)
+            copyright
         }
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -76,6 +77,24 @@ struct HomeView: View {
         .buttonStyle(PressableButtonStyle())
         .padding(.horizontal, Theme.margin)
         .accessibilityIdentifier("home.pick")
+    }
+
+    /// 著作権表示。設定やアプリ情報の画面が無いので、ホームの下端の一言の下に小さく出す
+    private var copyright: some View {
+        VStack(spacing: 2) {
+            Text(verbatim: AppCopyright.notice)
+                .accessibilityIdentifier("home.copyright")
+            Text(AppCopyright.explanation)
+                .accessibilityIdentifier("home.copyright.explanation")
+        }
+        .font(.caption2)
+        .foregroundStyle(Theme.inkSecondary)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Theme.margin)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
     }
 
     private func open(_ item: PhotosPickerItem?) {
